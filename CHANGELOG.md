@@ -7,6 +7,18 @@ and Erabi follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Before its hook mounts, a picker showed the browser's own `<select>`,
+  and a multi-select showed all its options as a list: on a page that
+  loads, the fields changed for a second, until the LiveView connected.
+  Now the server's render has the closed field as the hook draws it (the
+  value, the chips or the placeholder, the chevron), inert and hidden from
+  screen readers, and the hook builds the field in its place, at the same
+  size. With JavaScript off, the picker is still its `<select>`; and so is
+  a picker whose kind is in an entry that the app did not import. See
+  "Before the hook mounts" in the Forms guide.
+
 ## [0.3.0] - 2026-11-04
 
 ### Added

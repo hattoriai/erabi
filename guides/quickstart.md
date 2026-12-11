@@ -66,8 +66,9 @@ and put the picker in the form:
 ```
 
 The picker posts `task[status]` as a `<select>` would: `phx-change` and
-`phx-submit` get it as they are. Before the hook mounts, and with
-JavaScript off, it *is* that `<select>`.
+`phx-submit` get it as they are. Before the hook mounts, the page shows
+the closed field as the hook will draw it; with JavaScript off, the
+picker *is* that `<select>`.
 
 ## 5. A test
 

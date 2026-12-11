@@ -20,8 +20,9 @@ date. It gives your app:
 
 * `select`, `multi_select`, `combobox`, `tags`, `person_picker`,
   `color_picker`, `emoji_picker` and `icon_picker`, each a
-  field of a form that posts what the browser's own `<select>` would, and
-  that is that `<select>` until its hook mounts (and with JavaScript off);
+  field of a form that posts what the browser's own `<select>` would, with
+  its look from the first paint, before its hook mounts, and that is that
+  `<select>` with JavaScript off;
 * options as you have them: `["a", "b"]`, `[{"To do", :todo}]`, a keyword
   list, maps with colors, hints, icons and groups, your user structs;
 * colored options from a palette of nine, each pair of chip and text

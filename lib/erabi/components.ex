@@ -16,8 +16,9 @@ defmodule Erabi.Components do
 
   Each picker is a field of a form: it posts what the browser's own
   `<select>` would (`name`, or `name[]` for several values), works with
-  `phx-change` and changesets, and is that `<select>` until its hook
-  mounts (and with JavaScript off).
+  `phx-change` and changesets. Before its hook mounts, the server's render
+  shows the closed field as the hook will draw it; with JavaScript off, the
+  picker is that `<select>`.
 
   A picker needs the `Erabi` hook in the LiveSocket and the Erabi CSS
   (see the README). A picker with `search` needs `on_mount Erabi.Live` in
@@ -27,6 +28,7 @@ defmodule Erabi.Components do
   use Phoenix.Component
 
   import Erabi.Components.Shared
+  import Erabi.Components.Preview, only: [preview: 1]
 
   alias Erabi.{Messages, Option, Rules}
 
@@ -256,6 +258,20 @@ defmodule Erabi.Components do
           </option>
         <% end %>
       </select>
+      <.preview
+        kind={@kind}
+        multiple={@multiple}
+        values={@values}
+        options={@all_options}
+        placeholder={@placeholder}
+        words={@words}
+        locale={@locale}
+        clearable={@clearable}
+        disabled={@disabled}
+        readonly={@readonly}
+        invalid={@invalid}
+        icon={@icon}
+      />
       <template :for={name <- @icons} data-erabi-icon={name}>{render_slot(@icon, name)}</template>
       <%!-- The app's tabs and buttons: the picker moves them into its popup. --%>
       <div :for={tab <- @tab} data-part="tab" data-label={tab.label} hidden>{render_slot(tab)}</div>
@@ -335,6 +351,11 @@ defmodule Erabi.Components do
       value_json: JSON.encode!(values),
       empty: assigns.placeholder || messages["choose"],
       groups: native_groups(options ++ selected, values),
+      values: values,
+      all_options: options ++ selected,
+      words: messages,
+      locale: locale,
+      clearable: clearable?(assigns.clearable, rules, multiple),
       icons: icons(assigns.icon, options),
       issho_join: issho_join
     )

@@ -5,7 +5,8 @@ defmodule Erabi do
 
   Each picker is a field of a form: it posts what the browser's own
   control would, works with `Phoenix.HTML.FormField` and changesets, and
-  is the browser's own control until its hook mounts. Its options are
+  has its look from the first paint, before its hook mounts (with
+  JavaScript off, it is the browser's own control). Its options are
   the app's (see `Erabi.Option`), or come from a search on the server
   (`Erabi.Live`). Its rules (`Erabi.Rules`) hold in the browser, as people
   choose, and on the server, in `Erabi.Changeset`.

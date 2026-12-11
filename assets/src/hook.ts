@@ -10,9 +10,13 @@ import { Picker, type Transport } from "./picker";
 
 /**
  * The picker of an element, by its kind; none for a kind of an entry the
- * app did not import, which stays the browser's <select>.
+ * app did not import, which stays the browser's <select>. The server's
+ * preview of the closed field goes first: the picker builds the field in
+ * its place, in the same task, so no frame shows neither of them; and with
+ * no picker, the CSS shows the <select> again.
  */
 function make(el: HTMLElement, transport: Transport | null): AnyPicker | undefined {
+  el.querySelector(':scope > [data-part="preview"]')?.remove();
   const kind = readConfig(el).kind;
   if (!isSeparate(kind)) return new Picker(el, transport);
   const Kind = kindOf(kind);
