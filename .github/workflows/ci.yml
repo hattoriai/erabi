@@ -144,7 +144,11 @@ jobs:
   # One job for each browser engine. The Chromium job keeps the name "e2e".
   e2e:
     name: ${{ matrix.browser == 'chromium' && 'e2e' || format('e2e ({0})', matrix.browser) }}
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: that is Ubuntu 26.04 now, and Playwright 1.56
+    # installs no browser there ("Playwright does not support chromium on
+    # ubuntu26.04-x64"). Back to ubuntu-latest with a Playwright that
+    # supports it.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
