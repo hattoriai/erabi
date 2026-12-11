@@ -104,7 +104,8 @@
   }
 }
 
-/* The picker. Before the hook mounts, its native <select> is the field. */
+/* The picker. Before the hook mounts, the server's preview is the field
+   (with scripts) or its native <select> (without them). */
 
 .erabi {
   position: relative;
@@ -119,6 +120,32 @@
   width: 100%;
   min-height: var(--erabi-field-height);
   font: inherit;
+}
+
+/* The server's preview of the closed field (Erabi.Components.Preview),
+   until the hook mounts and builds the field in its place. It shows only
+   when the browser runs scripts: without them, the <select> is the field. */
+.erabi > .erabi-field-preview {
+  display: none;
+}
+
+@media (scripting: enabled) {
+  .erabi:not(.erabi-ready) > .erabi-field-preview {
+    display: flex;
+  }
+
+  .erabi:not(.erabi-ready):has(> .erabi-field-preview) > .erabi-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
 }
 
 .erabi.erabi-ready > .erabi-native {
@@ -198,7 +225,7 @@
 }
 
 .erabi-select .erabi-values,
-.erabi-person:not(:has([aria-multiselectable])) .erabi-values {
+.erabi-person:not(:has(> .erabi-native[multiple], [aria-multiselectable])) .erabi-values {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
