@@ -20,10 +20,20 @@ form without LiveView posts it.
 
 ## Before the hook mounts
 
-Until its hook mounts (and with JavaScript off), the picker *is* that
-`<select>`: its options, its value, `required`, `disabled`. Once the
-picker is ready, the `<select>` stays in the form, out of sight, out of
-the tab order and hidden from screen readers, and keeps posting.
+The page has the picker's look from its first paint. The server's render
+has the closed field as the hook draws it: the value, the chips or the
+placeholder, the chevron. This preview is only a picture: it is inert and
+hidden from screen readers. The hook takes it away as it builds the field
+in its place, at the same size, so nothing on the page moves.
+
+The `<select>` is in the form from the first render, out of sight, and
+posts. With JavaScript off, or in a browser that does not know the CSS
+media feature `scripting`, the picker *is* that `<select>`: its options,
+its value, `required`, `disabled`. A picker whose kind is in an entry that
+the app did not import (`erabi/color`, `erabi/emoji`) is that `<select>`
+too, once the hook runs. Once the picker is ready, the `<select>` stays in
+the form, out of sight, out of the tab order and hidden from screen
+readers, and keeps posting.
 
 ## Changesets
 
