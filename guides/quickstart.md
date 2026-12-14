@@ -13,7 +13,60 @@ mix erabi.install
 ```
 
 The installer adds the `Erabi` hook to `assets/js/app.js` and the style
-sheet to `assets/css/app.css` (see the README for the manual steps).
+sheet to `assets/css/app.css`, and prints what it changed. Give
+`--dry-run` to see the changes first. It does not add what a file already
+has, so you can run it again.
+
+### Or make the changes by hand
+
+Import the hook in `assets/js/app.js` and add it to the hooks of the
+`LiveSocket`:
+
+```js
+import { Erabi } from "erabi"
+
+const liveSocket = new LiveSocket("/live", Socket, {
+  params: {_csrf_token: csrfToken},
+  hooks: {...colocatedHooks, Erabi},
+})
+```
+
+If you use `color_picker`, `emoji_picker` or `icon_picker` (or such a
+column in Masu), import their entries too. They are bundles of their own
+(6 and 7 KB gzipped), so that apps without them do not load them. Without
+the import, such a picker stays the browser's `<select>`, and the console
+says what is missing:
+
+```js
+import "erabi/color"
+import "erabi/emoji"
+```
+
+The emoji picker fetches its emoji (a file for the page's language) from
+your endpoint. Serve them with this line, above the endpoint's own
+`Plug.Static`:
+
+```elixir
+plug Plug.Static, at: "/erabi/emoji", from: {:erabi, "priv/emoji"}, gzip: true
+```
+
+Import the style sheet below the other `@import` lines of
+`assets/css/app.css`. The second line is the Sumi theme, the design
+system of Hattori AI, which follows Sumi's seven themes and their
+accents:
+
+```css
+@import "../../deps/erabi/priv/static/erabi.css";
+/* @import "../../deps/erabi/priv/static/erabi-sumi.css"; */
+```
+
+`import { Erabi } from "erabi"` resolves through the `NODE_PATH` of your
+esbuild profile, which must have `deps/`. The Phoenix generators already
+set it. If your profile has no `NODE_PATH`, add it in `config/config.exs`:
+
+```elixir
+env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
+```
 
 ## 2. The options
 

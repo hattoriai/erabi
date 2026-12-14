@@ -1,7 +1,7 @@
 defmodule Erabi.MixProject do
   use Mix.Project
 
-  @version "0.3.0"
+  @version "0.3.1"
   @source_url "https://github.com/hattoriai/erabi"
 
   # ERABI_OLDEST=1 resolves the oldest Phoenix and LiveView that Erabi

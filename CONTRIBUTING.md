@@ -3,8 +3,7 @@
 Thank you for helping. This page says what to open (an issue, a pull
 request, or a security report), what a pull request needs, and what the
 maintainers keep for themselves. How to build the bundle, run the
-development server and run the tests is in the README, under
-[Development](README.md#development).
+development server and run the tests is under [Development](#development).
 
 ## Questions, bugs and ideas
 
@@ -42,6 +41,27 @@ pull request that is not merged.
 
 A pull request with an issue says so: `Fixes #123` or `Closes #123`.
 
+## Development
+
+```sh
+mix deps.get
+mix erabi.build   # the bundle and the style sheets, into priv/static
+mix dev           # every picker at http://localhost:4099
+```
+
+The tests:
+
+```sh
+mix test                   # Elixir
+mix test --include build   # the build and the package
+mix test.js                # the browser's matcher and rules
+mix test.e2e               # the pickers in Chromium, Firefox and WebKit
+```
+
+The rules and the matcher that both the server and the browser apply are
+tested on both sides with one fixture each: `test/fixtures/rules.json`,
+and `test/fixtures/match.json`, which is Jumon's.
+
 ## A pull request
 
 - **One change.** A fix, the guide for an unrelated case and a README
@@ -68,7 +88,7 @@ A pull request with an issue says so: `Fixes #123` or `Closes #123`.
   ```
 
   The package compiles against the four files of the bundle in
-  `priv/static`: run `mix erabi.build` once first, as the README says.
+  `priv/static`: run `mix erabi.build` once first (see Development).
   `mix precommit` runs most of the checks at once (it formats instead of
   checking the format). CI also runs the tests with the oldest Elixir,
   Phoenix and LiveView that Erabi supports.
@@ -89,7 +109,8 @@ The pull request template has these as a checklist.
 
 - **Releases.** The version in `mix.exs` and `package.json`, the release
   headings of the changelog and the tags are changed by the maintainers,
-  at a release.
+  at a release. `mix release` builds the bundle, checks `priv/static` and
+  the version of `package.json`, publishes to Hex and tags the version.
 
 ## Style
 
